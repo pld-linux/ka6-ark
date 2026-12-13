@@ -1,17 +1,17 @@
 #
 # Conditional build:
 %bcond_with	tests		# build with tests
-%define		kdeappsver	26.08.3
+%define		kdeappsver	26.12.0
 %define		qtver		5.15.2
 %define		kaname		ark
 Summary:	Ark
 Name:		ka6-%{kaname}
-Version:	26.08.3
+Version:	26.12.0
 Release:	1
 License:	GPL v2+/LGPL v2.1+
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/release-service/%{kdeappsver}/src/%{kaname}-%{version}.tar.xz
-# Source0-md5:	24b8ef06cb03b3c8a23ec9add14e9e6b
+# Source0-md5:	b4195cbc0d2de53c73a6c44f57e507eb
 Patch0:		no-programs.patch
 URL:		http://www.kde.org/
 BuildRequires:	Qt6Concurrent-devel
@@ -106,7 +106,6 @@ rm -rf $RPM_BUILD_ROOT
 
 %files -f %{kaname}.lang
 %defattr(644,root,root,755)
-/etc/xdg/arkrc
 %attr(755,root,root) %{_bindir}/ark
 %ghost %{_libdir}/libkerfuffle.so.2?
 %{_libdir}/libkerfuffle.so.*.*
@@ -130,6 +129,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_iconsdir}/hicolor/48x48/apps/ark.png
 %{_iconsdir}/hicolor/64x64/apps/ark.png
 %{_iconsdir}/hicolor/scalable/apps/ark.svgz
+%{_mandir}/ar/man1/ark.1*
 %{_mandir}/ca/man1/ark.1*
 %{_mandir}/de/man1/ark.1*
 %{_mandir}/es/man1/ark.1*
